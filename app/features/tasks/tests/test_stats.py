@@ -15,7 +15,16 @@ def test_stats_page(logged_client, user):
     
     assert "<li>Hecha</li>" not in html
     
+    
 def test_stats_page_without_tasks(logged_client):
     html = logged_client.get("/tasks/stats").get_data(as_text=True)
     
     assert "Todavía no tienes tareas." in html
+   
+
+def test_stats_page_escapes_html(logged_client, user): 
+    services.create_task(user, "<b>Urgente</b>")
+    
+    html = logged_client.get("/tasks/stats").get_data(as_text=True)
+    
+    assert "&lt;b&gt;Urgente&lt;/b&gt;" in html

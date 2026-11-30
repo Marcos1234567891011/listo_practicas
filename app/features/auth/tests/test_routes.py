@@ -107,7 +107,7 @@ def test_register_invalid_dni_letter(client):
             "dni": "12345678A",  # Letra errónea para esos números
         },
     )
-    
+
     assert response.status_code == 200
     assert "DNI" in response.get_data(as_text=True)  # Ajusta el mensaje según tu validación
 
@@ -124,7 +124,7 @@ def test_register_invalid_dni_format(client):
             "dni": "1234ABC",  # Formato inválido
         },
     )
-    
+
     assert response.status_code == 200
     assert "DNI" in response.get_data(as_text=True)  # Ajusta el mensaje según tu validación
 
@@ -133,7 +133,7 @@ def test_register_valid_dni(client):
     # DNI correcto y válido que permite completar el registro con éxito
     email_nuevo = "nuevo_usuario@example.com"
     dni_valido = "12345678Z"
-    
+
     response = client.post(
         "/auth/register",
         data={
@@ -145,7 +145,7 @@ def test_register_valid_dni(client):
         },
         follow_redirects=True,
     )
-    
+
     assert response.status_code == 200
     assert "Tu cuenta se ha creado" in response.get_data(as_text=True)
     assert services.get_user_by_email(email_nuevo) is not None

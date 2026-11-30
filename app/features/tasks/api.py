@@ -19,7 +19,7 @@ def list_tasks():
     return jsonify([task.to_dict() for task in tasks])
 
 
-@tasks_api_bp.route("/stats") # GET /api/tasks/stats
+@tasks_api_bp.route("/stats")  # GET /api/tasks/stats
 @login_required
 def stats():
     return jsonify(services.task_stats(current_user))

@@ -13,10 +13,7 @@
           {{ form.hidden_tag() }}
           {{ render_field(form.name, autofocus=true) }}
           {{ render_field(form.email) }}
-          <div class="mb-3">
-              <label for="dni" class="form-label">DNI</label>
-              <input class="form-control" id="dni" name="dni" type="text" maxlength="9">
-          </div>
+          {{ render_field(form.dni, maxlength=9) }}
           {{ render_field(form.password) }}
           <button id="ver-clave" type="button" class="btn btn-outline-secondary btn-sm mb-3">Ver la contraseña</button>
           {{ render_field(form.confirm) }}

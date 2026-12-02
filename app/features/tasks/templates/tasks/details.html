@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Mis tareas{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Detalles</h1>
+<p class="lead">{{ task.title }}</p>
+<p class="lead">{{ task.created_at.strftime("%d/%m/%Y") }}</p>
+<p class="lead"> Completada: {{ task.done }}</p>
+{% if task.description == None %}
+    <p class="lead">No tiene descripcion</p>
+{% else %}
+    <p class="lead">{{ task.description }}</p>
+{% endif %}
+
+<a href="{{ url_for('tasks.index') }}" class="btn btn-outline-secondary">
+    Volver a mis tareas
+</a>
+<a href="{{ url_for('tasks.edit',task_id=task.id) }}" class="btn btn-outline-secondary">
+    Editar
+</a>
+{% endblock %}

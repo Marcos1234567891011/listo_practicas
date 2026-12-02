@@ -32,7 +32,9 @@
            data-task-toggle="{{ task.id }}" {% if task.done %}checked{% endif %}
            aria-label="Marcar como completada">
     <div class="flex-grow-1">
-      <div class="task-title fw-semibold">{{ task.title }}</div>
+        <a href="{{ url_for('tasks.detail', task_id=task.id) }}" 
+        class="task-title fw-semibold">{{ task.title }}
+        </a>
       {% if task.description %}
         <div class="text-muted small">{{ task.description }}</div>
       {% endif %}

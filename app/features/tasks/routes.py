@@ -53,6 +53,15 @@ def create():
     return render_template("tasks/form.html", form=form, title="Nueva tarea")
 
 
+@tasks_bp.route("/<int:task_id>")
+@login_required
+def detail(task_id):
+    task = services.get_task(current_user, task_id)
+    if task is None:
+        return abort(404)
+    return render_template("tasks/details.html", task=task)
+
+
 @tasks_bp.route("/<int:task_id>/edit", methods=["GET", "POST"])
 @login_required
 def edit(task_id):

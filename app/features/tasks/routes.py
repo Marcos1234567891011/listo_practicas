@@ -8,10 +8,13 @@ from app.features.tasks.forms import TaskForm
 @tasks_bp.route("/")
 @login_required
 def index():
+    q = request.args.get("q", "")
     tasks = services.list_tasks(current_user)
+    if q:
+        tasks = [t for t in tasks if q.lower() in t.title.lower()]
     pending = len([task for task in tasks if not task.done])
     return render_template(
-        "tasks/index.html", tasks=tasks, pending=pending, done=len(tasks) - pending
+        "tasks/index.html", tasks=tasks, pending=pending, done=len(tasks) - pending, query=q
     )
 
 

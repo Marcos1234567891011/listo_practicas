@@ -8,10 +8,13 @@ from app.features.tasks.forms import TaskForm
 @tasks_bp.route("/")
 @login_required
 def index():
+    q = request.args.get("q", "")
     tasks = services.list_tasks(current_user)
+    if q:
+        tasks = [t for t in tasks if q.lower() in t.title.lower()]
     pending = len([task for task in tasks if not task.done])
     return render_template(
-        "tasks/index.html", tasks=tasks, pending=pending, done=len(tasks) - pending
+        "tasks/index.html", tasks=tasks, pending=pending, done=len(tasks) - pending, query=q
     )
 
 
@@ -51,6 +54,15 @@ def create():
         flash(f"Tarea creada: «{task.title}».", "success")
         return redirect(url_for("tasks.index"))
     return render_template("tasks/form.html", form=form, title="Nueva tarea")
+
+
+@tasks_bp.route("/<int:task_id>")
+@login_required
+def detail(task_id):
+    task = services.get_task(current_user, task_id)
+    if task is None:
+        return abort(404)
+    return render_template("tasks/details.html", task=task)
 
 
 @tasks_bp.route("/<int:task_id>/edit", methods=["GET", "POST"])

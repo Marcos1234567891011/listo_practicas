@@ -109,7 +109,7 @@ def test_register_invalid_dni_letter(client):
     )
 
     assert response.status_code == 200
-    assert "La letra del DNI no es correcta." in response.get_data(as_text=True)  # Ajusta el mensaje según tu validación
+    assert "La letra del DNI no es correcta." in response.get_data(as_text=True)
 
 
 def test_register_invalid_dni_format(client):
@@ -126,7 +126,7 @@ def test_register_invalid_dni_format(client):
     )
 
     assert response.status_code == 200
-    assert "Escribe ocho dígitos y una letra mayúscula." in response.get_data(as_text=True)  # Ajusta el mensaje según tu validación
+    assert "Escribe ocho dígitos y una letra mayúscula." in response.get_data(as_text=True)
 
 
 def test_register_valid_dni(client):

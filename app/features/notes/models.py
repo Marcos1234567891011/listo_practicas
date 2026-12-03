@@ -17,3 +17,11 @@ class Note(db.Model):
     
     def __repr__(self):
         return f"<Note {self.id} {self.text!r}>"
+    
+    def to_dict(self):
+        """Representación en JSON de la nota (la usa la API)."""
+        return {
+            "id": self.id,
+            "text": self.text,
+            "created_at": self.created_at.isoformat(),
+        }

@@ -32,6 +32,9 @@
           <li class="nav-item">
             <a class="nav-link {% if request.blueprint == 'tasks' %}active{% endif %}" href="{{ url_for('tasks.index') }}">Mis tareas</a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.blueprint == 'notes' %}active{% endif %}" href="{{ url_for('notes.index') }}">Mis notas</a>
+          </li>
           {% endif %}
         </ul>
         <ul class="navbar-nav align-items-lg-center">

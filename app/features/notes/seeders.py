@@ -15,6 +15,6 @@ def seed():
     user = auth_services.get_user_by_email("demo@listo.app")
     if user is None or services.list_notes(user):
         return
-    
+
     for text in DEMO_NOTES:
         services.create_note(user, text)

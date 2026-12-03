@@ -10,8 +10,8 @@ import click
 
 from app.extensions import db
 from app.features.auth import seeders as auth_seeders
-from app.features.tasks import seeders as tasks_seeders
 from app.features.notes import seeders as notes_seeders
+from app.features.tasks import seeders as tasks_seeders
 
 
 def seed_all():
@@ -20,7 +20,6 @@ def seed_all():
     auth_seeders.seed()
     tasks_seeders.seed()
     notes_seeders.seed()
-    
 
 
 def register_commands(app):

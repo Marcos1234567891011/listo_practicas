@@ -1,11 +1,11 @@
-from flask import flash, redirect, render_template, url_for
+from flask import abort, flash, redirect, render_template, url_for
 from flask_login import current_user, login_required
 
 from app.features.notes import notes_bp, services
 from app.features.notes.forms import NoteForm
 
 
-@notes_bp.route("/", methods=["GET", "POST"] )
+@notes_bp.route("/", methods=["GET", "POST"])
 @login_required
 def index():
     form = NoteForm()
@@ -23,8 +23,7 @@ def delete(note_id):
     note = services.get_note(current_user, note_id)
     if note is None:
         abort(404)
-        
+
     services.delete_note(note)
     flash("Nota borrada.", "info")
     return redirect(url_for("notes.index"))
-

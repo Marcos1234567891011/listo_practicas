@@ -3,5 +3,9 @@
 
 {% block content %}
 <h1 class="h2 mb-4">Mis notas</h1>
-<p class="text-muted">Todavía no tienes notas.</p>
+<ul>
+{% for note in notes %}
+    <li>{{ note.text }}</li>
+{% endfor %}
+</ul>
 {% endblock %}
